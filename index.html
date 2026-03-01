@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor-e-Quran Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#f59e0b',
+                            dark: '#0f172a',
+                            green: '#10b981',
+                            light: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-brand-light text-brand-dark font-sans antialiased overflow-x-hidden selection:bg-brand-green selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-white/80 border-b border-gray-200"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                    <div
+                        class="w-10 h-10 rounded-full bg-brand-green flex items-center justify-center text-white shadow-lg shadow-brand-green/30">
+                        <i class="fa-solid fa-book-quran text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-2xl tracking-tight text-brand-dark">Noor-e-Quran</h1>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">Islamic Portal</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#quran" class="nav-link">Quran</a>
+                    <a href="#hadees" class="nav-link">Hadees</a>
+                    <a href="#learning" class="nav-link">Learning</a>
+                    <a href="#shop" class="nav-link">Shop</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-gray-500 hover:text-brand-green transition-colors"><i
+                            class="fa-solid fa-search"></i></button>
+                    <button class="text-gray-500 hover:text-brand-dark transition-colors"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <button
+                        class="bg-brand-dark hover:bg-brand-green text-white px-5 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg text-sm flex items-center gap-2">
+                        <i class="fa-regular fa-user"></i> Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-green focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-brand-dark font-medium hover:text-brand-green">Home</a>
+                <a href="#quran" class="block text-brand-dark font-medium hover:text-brand-green">Quran</a>
+                <a href="#hadees" class="block text-brand-dark font-medium hover:text-brand-green">Hadees</a>
+                <a href="#learning" class="block text-brand-dark font-medium hover:text-brand-green">Learning</a>
+                <a href="#shop" class="block text-brand-dark font-medium hover:text-brand-green">Shop</a>
+                <hr class="border-gray-100">
+                <button class="w-full bg-brand-green text-white px-5 py-3 rounded-xl font-medium shadow-md">Login /
+                    Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-[#0f172a]">
+        <!-- Background Pattern/Gradient -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div
+                class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] bg-repeat">
+            </div>
+            <!-- Gradient blobs -->
+            <div
+                class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-brand-green rounded-full mix-blend-multiply filter blur-[128px] opacity-70">
+            </div>
+            <div
+                class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-brand-gold rounded-full mix-blend-multiply filter blur-[128px] opacity-50">
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-brand-green/20 text-brand-green border border-brand-green/30 text-xs font-semibold tracking-wider uppercase mb-6 backdrop-blur-sm animate-fade-in-up">
+                Bismillah ir-Rahman ir-Rahim
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight mb-6 animate-fade-in-up"
+                style="animation-delay: 0.1s">
+                Illuminate Your Heart With <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-200">Divine
+                    Guidance</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 font-light leading-relaxed animate-fade-in-up"
+                style="animation-delay: 0.2s">
+                Explore the Holy Quran with multi-language translations, authentic Hadees,
+                Islamic learning resources, and a curated digital shop.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up"
+                style="animation-delay: 0.3s">
+                <a href="#quran"
+                    class="px-8 py-4 rounded-full bg-brand-gold text-brand-dark font-bold hover:bg-yellow-400 transition-all shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:shadow-[0_0_30px_rgba(245,158,11,0.6)] transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book-open-reader"></i> Start Reading
+                </a>
+                <a href="#shop"
+                    class="px-8 py-4 rounded-full bg-white/10 text-white font-medium border border-white/20 hover:bg-white/20 backdrop-blur-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-store"></i> Visit Shop
+                </a>
+            </div>
+
+            <!-- Stats/Features -->
+            <div class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-white/10 animate-fade-in-up"
+                style="animation-delay: 0.4s">
+                <div class="p-4">
+                    <div class="text-brand-gold text-3xl mb-2"><i class="fa-solid fa-language"></i></div>
+                    <h3 class="text-white font-semibold mb-1">40+ Languages</h3>
+                    <p class="text-gray-400 text-sm">Translations available</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-brand-green text-3xl mb-2"><i class="fa-solid fa-headphones"></i></div>
+                    <h3 class="text-white font-semibold mb-1">Famous Qaris</h3>
+                    <p class="text-gray-400 text-sm">Clear audio recitations</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-brand-gold text-3xl mb-2"><i class="fa-solid fa-swatchbook"></i></div>
+                    <h3 class="text-white font-semibold mb-1">Sihah Sitta</h3>
+                    <p class="text-gray-400 text-sm">Authentic Hadees library</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-brand-green text-3xl mb-2"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <h3 class="text-white font-semibold mb-1">Digital Shop</h3>
+                    <p class="text-gray-400 text-sm">eBooks & Resources</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quran Section -->
+    <section id="quran" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-green font-bold tracking-wide uppercase text-sm mb-2">Holy Quran</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Read, Listen & Understand</h3>
+                <p class="text-gray-600">Immerse yourself in the divine words with interactive translations and Tafseer.
+                </p>
+            </div>
+
+            <div class="bg-brand-light rounded-3xl border border-gray-100 shadow-xl overflow-hidden">
+                <div
+                    class="bg-white border-b border-gray-200 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-4 w-full md:w-auto">
+                        <select
+                            class="bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-lg focus:ring-brand-green focus:border-brand-green block p-2.5">
+                            <option>Surah Al-Fatiha</option>
+                            <option>Surah Al-Baqarah</option>
+                        </select>
+                        <select
+                            class="bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-lg focus:ring-brand-green focus:border-brand-green block p-2.5">
+                            <option>Qari Mishary Alafasy</option>
+                            <option>Abdul Basit</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button
+                            class="w-10 h-10 rounded-full bg-brand-green text-white shadow-md flex justify-center items-center hover:bg-green-600 transition">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <div class="h-2 w-32 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand-gold w-1/3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 md:p-12">
+                    <div
+                        class="mb-12 border-b border-gray-100 pb-8 last:border-0 hover:bg-white rounded-xl p-4 transition duration-300">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex gap-2 text-gray-400">
+                                <span
+                                    class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-sm font-semibold">1</span>
+                                <button
+                                    class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition"><i
+                                        class="fa-regular fa-bookmark"></i></button>
+                            </div>
+                            <p class="arabic-text text-4xl md:text-5xl text-right text-brand-dark" dir="rtl">بِسْمِ
+                                اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                        </div>
+                        <div class="pr-0 md:pr-16 text-gray-700">
+                            <p class="mb-3 text-lg">In the name of Allah, the Entirely Merciful, the Especially
+                                Merciful.</p>
+                            <div class="bg-amber-50 border-l-4 border-brand-gold p-4 rounded-r-lg mt-4 hide-tafseer"
+                                id="tafseer-1">
+                                <p class="text-sm text-gray-800 font-medium mb-1">Tafseer Ibn Kathir:</p>
+                                <p class="text-sm text-gray-600">This Surah is the opening of the Book and the mother of
+                                    the Quran...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="mb-12 border-b border-gray-100 pb-8 last:border-0 hover:bg-white rounded-xl p-4 transition duration-300">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex gap-2 text-gray-400">
+                                <span
+                                    class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-sm font-semibold">2</span>
+                                <button
+                                    class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition"><i
+                                        class="fa-regular fa-bookmark"></i></button>
+                            </div>
+                            <p class="arabic-text text-4xl md:text-5xl text-right text-brand-dark" dir="rtl">الْحَمْدُ
+                                لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+                        </div>
+                        <div class="pr-0 md:pr-16 text-gray-700">
+                            <p class="mb-3 text-lg">[All] praise is [due] to Allah, Lord of the worlds -</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <button class="text-brand-green font-semibold hover:text-green-700 flex items-center gap-2 mx-auto">Open
+                    Full Quran Viewer <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hadees Section -->
+    <section id="hadees" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-brand-gold font-bold tracking-wide uppercase text-sm mb-2">Sunnah Guides</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Authentic Hadees Library</h3>
+                    <p class="text-gray-600">Search through the Sihah Sitta (the six major collections) categorized by
+                        topic, authenticity, and daily rulings.</p>
+                </div>
+                <div class="mt-6 md:mt-0 relative w-full md:w-72">
+                    <input type="text" placeholder="Search a topic..."
+                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-transparent shadow-sm">
+                    <i class="fa-solid fa-search absolute left-4 top-3.5 text-gray-400"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Book Card 1 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group cursor-pointer">
+                    <div
+                        class="w-14 h-14 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-2">Sahih al-Bukhari</h4>
+                    <p class="text-gray-500 text-sm mb-4">7,563 narrations compiled by Imam Bukhari.</p>
+                    <div class="flex gap-2">
+                        <span
+                            class="px-2 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded">Authentic</span>
+                        <span class="px-2 py-1 bg-gray-50 text-gray-600 text-xs font-semibold rounded">97
+                            Chapters</span>
+                    </div>
+                </div>
+                <!-- Book Card 2 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group cursor-pointer">
+                    <div
+                        class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-2">Sahih Muslim</h4>
+                    <p class="text-gray-500 text-sm mb-4">3,033 narrations compiled by Muslim ibn al-Hajjaj.</p>
+                    <div class="flex gap-2">
+                        <span
+                            class="px-2 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded">Authentic</span>
+                        <span class="px-2 py-1 bg-gray-50 text-gray-600 text-xs font-semibold rounded">56
+                            Chapters</span>
+                    </div>
+                </div>
+                <!-- Book Card 3 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group cursor-pointer">
+                    <div
+                        class="w-14 h-14 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-2">Sunan Abu Dawood</h4>
+                    <p class="text-gray-500 text-sm mb-4">4,800 narrations compiled by Abu Dawood.</p>
+                    <div class="flex gap-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded">Legal/Fiqh</span>
+                        <span class="px-2 py-1 bg-gray-50 text-gray-600 text-xs font-semibold rounded">43
+                            Chapters</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Hub Section -->
+    <section id="learning" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-green font-bold tracking-wide uppercase text-sm mb-2">Knowledge Basis</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Islamic Learning Hub</h3>
+                <p class="text-gray-600">Discover articles, prophetic stories, and guides to enrich your daily life.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group cursor-pointer">
+                    <div class="h-64 rounded-2xl bg-gray-200 mb-4 overflow-hidden relative">
+                        <div
+                            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1584553421349-355dbcb32ee7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <span
+                                class="px-3 py-1 bg-brand-gold text-white text-xs font-bold rounded mb-3 inline-block">Seerat-un-Nabi</span>
+                            <h4 class="text-white text-2xl font-bold">The Life of Prophet Muhammad (PBUH) in Makkah</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="h-64 rounded-2xl bg-gray-200 mb-4 overflow-hidden relative">
+                        <div
+                            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1596704017254-9b121068fb31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <span
+                                class="px-3 py-1 bg-brand-green text-white text-xs font-bold rounded mb-3 inline-block">Daily
+                                Guide</span>
+                            <h4 class="text-white text-2xl font-bold">Understanding the Wisdom Behind the 5 Daily
+                                Prayers</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-green font-bold tracking-wide uppercase text-sm mb-2">Digital Products</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Islamic Shop</h3>
+                <p class="text-gray-600">Enhance your spiritual journey with premium digital downloads, eBooks,
+                    interactive guides, and planners.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <div class="h-48 bg-gray-100 relative overflow-hidden flex justify-center items-center">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-brand-dark to-gray-800 opacity-90 group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <i class="fa-solid fa-file-pdf text-5xl text-white/50 relative z-10"></i>
+                        <span
+                            class="absolute top-3 right-3 bg-brand-gold text-xs font-bold px-2 py-1 rounded text-white shadow">Best
+                            Seller</span>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-brand-green font-semibold mb-1">eBook / PDF</p>
+                        <h4 class="font-bold text-brand-dark mb-2 line-clamp-2">Complete Seerat-un-Nabi Interactive
+                            Guide</h4>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="font-bold text-lg text-brand-dark">$12.99</span>
+                            <button
+                                class="w-10 h-10 rounded-full bg-brand-light text-brand-dark hover:bg-brand-green hover:text-white transition-colors flex justify-center items-center"><i
+                                    class="fa-solid fa-cart-shopping text-sm"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <div class="h-48 bg-gray-100 relative overflow-hidden flex justify-center items-center">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-brand-green to-emerald-600 opacity-90 group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <i class="fa-solid fa-calendar-days text-5xl text-white/50 relative z-10"></i>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-brand-green font-semibold mb-1">Printable</p>
+                        <h4 class="font-bold text-brand-dark mb-2 line-clamp-2">Daily Islamic Planner & Ramadan Journal
+                            Tracker</h4>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="font-bold text-lg text-brand-dark">$8.50</span>
+                            <button
+                                class="w-10 h-10 rounded-full bg-brand-light text-brand-dark hover:bg-brand-green hover:text-white transition-colors flex justify-center items-center"><i
+                                    class="fa-solid fa-cart-shopping text-sm"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button
+                    class="px-8 py-3 rounded-xl border-2 border-brand-dark text-brand-dark font-semibold hover:bg-brand-dark hover:text-white transition">View
+                    All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-green flex items-center justify-center text-white">
+                            <i class="fa-solid fa-book-quran"></i></div>
+                        <h2 class="font-bold text-xl tracking-tight">Noor-e-Quran</h2>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Dedicated to providing access to Islamic knowledge,
+                        accurate translations, and quality digital resources to the global Ummah.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-brand-gold transition">Home</a></li>
+                        <li><a href="#quran" class="hover:text-brand-gold transition">Read Quran</a></li>
+                        <li><a href="#hadees" class="hover:text-brand-gold transition">Hadees Library</a></li>
+                        <li><a href="#learning" class="hover:text-brand-gold transition">Islamic Articles</a></li>
+                        <li><a href="#shop" class="hover:text-brand-gold transition">Digital Shop</a></li>
+                    </ul>
+                </div>
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4 text-white">Legal Hub</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-brand-gold transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition">Refund Policy</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4 text-white">Subscribe Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Get weekly Islamic reminders and new product updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email address"
+                            class="bg-white/10 text-white placeholder-gray-400 px-4 py-2 rounded-l-lg outline-none focus:ring-1 focus:ring-brand-green w-full text-sm">
+                        <button
+                            class="bg-brand-green hover:bg-brand-gold transition-colors px-4 py-2 rounded-r-lg font-medium text-sm">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-xs">© 2026 Noor-e-Quran Portal. All rights reserved.</p>
+                <div class="flex gap-4 text-gray-400">
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts will be linked at bottom -->
+    <script src="script.js"></script>
+</body>
+
+</html>
